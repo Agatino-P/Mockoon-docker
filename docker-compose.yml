@@ -1,0 +1,11 @@
+services:
+  mockoon:
+    image: mockoon/cli:latest
+    container_name: mockoon-api
+    # Mount the host 'environments' folder to '/environments' in the container
+    volumes:
+      - ./environments:/environments
+    # Point CLI to the specific file inside the mounted folder
+    command: ["-d", "/environments/sample.json", "-p", "3000"]
+    ports:
+      - "3000:3000"
